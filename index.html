@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fffafa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* The Big Heart Grid */
+        .heart-grid {
+            display: grid;
+            grid-template-columns: repeat(13, 15px);
+            gap: 2px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* Creating the heart shape using CSS Grid "empty" spaces */
+        .heart-dot {
+            width: 15px;
+            height: 15px;
+            background-color: #e63946;
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transform: scale(1.5);
+        }
+
+        /* Simple Character Illustration */
+        .character {
+            position: absolute;
+            bottom: 60px;
+            left: -80px;
+            width: 100px;
+        }
+
+        .text-message {
+            font-size: 3rem;
+            color: #d62828;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(214, 40, 40, 0.2);
+            margin-top: 20px;
+        }
+
+        .biu {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #333;
+            bottom: 120px;
+            left: 10px;
+            font-weight: bold;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .heart-grid { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="heartDisplay" class="heart-grid">
+            </div>
+
+        <div class="biu">💕 biu~</div>
+
+        <div class="text-message">I Love You</div>
+        <p style="color: #555;">(And I am really sorry...)</p>
+    </div>
+
+    <script>
+        const grid = document.getElementById('heartDisplay');
+        
+        // This pattern represents the heart shape in the image
+        // 1 = heart, 0 = empty space
+        const pattern = [
+            [0,0,1,1,1,0,0,0,1,1,1,0,0],
+            [0,1,1,1,1,1,0,1,1,1,1,1,0],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [0,1,1,1,1,1,1,1,1,1,1,1,0],
+            [0,0,1,1,1,1,1,1,1,1,1,0,0],
+            [0,0,0,1,1,1,1,1,1,1,0,0,0],
+            [0,0,0,0,1,1,1,1,1,0,0,0,0],
+            [0,0,0,0,0,1,1,1,0,0,0,0,0],
+            [0,0,0,0,0,0,1,0,0,0,0,0,0]
+        ];
+
+        pattern.forEach(row => {
+            row.forEach(pixel => {
+                const dot = document.createElement('div');
+                if (pixel === 1) {
+                    dot.classList.add('heart-dot');
+                }
+                grid.appendChild(dot);
+            });
+        });
+    </script>
+</body>
+</html>
